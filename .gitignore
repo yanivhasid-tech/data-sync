@@ -1,0 +1,8 @@
+live_raw/
+*.db
+*.db-*
+*.log
+__pycache__/
+history.csv*
+*.tmp*
+secrets/
