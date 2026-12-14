@@ -3,8 +3,8 @@
  "auctions": {
   "82775": {
    "house": "shimonilaw",
-   "offset": 23002,
-   "polls": 14,
+   "offset": 24645,
+   "polls": 15,
    "seen_running": false,
    "ended_since": 1797256769.9756706,
    "last_state": "ENDED",
@@ -21,7 +21,7 @@
    "prev_saved_at": "2026-12-14T16:05:48+0200"
   }
  ],
- "saved_at": "2026-12-14T16:10:15+0200",
+ "saved_at": "2026-12-14T16:11:00+0200",
  "prices": {
   "82775": {
    "113169": [
