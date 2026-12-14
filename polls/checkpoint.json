@@ -1,10 +1,10 @@
 {
- "run_id": "49303251627",
+ "run_id": "49303523511",
  "auctions": {
   "82775": {
    "house": "shimonilaw",
-   "offset": 13144,
-   "polls": 8,
+   "offset": 14787,
+   "polls": 9,
    "seen_running": false,
    "ended_since": 1797256769.9756706,
    "last_state": "ENDED",
@@ -13,8 +13,15 @@
   }
  },
  "gaps": [],
- "resumes": [],
- "saved_at": "2026-12-14T16:05:48+0200",
+ "resumes": [
+  {
+   "ts": "2026-12-14T16:06:07+0200",
+   "run_id": "49303523511",
+   "prev_run_id": "49303251627",
+   "prev_saved_at": "2026-12-14T16:05:48+0200"
+  }
+ ],
+ "saved_at": "2026-12-14T16:06:08+0200",
  "prices": {
   "82775": {
    "113169": [
