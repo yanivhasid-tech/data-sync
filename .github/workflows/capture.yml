@@ -1,0 +1,75 @@
+# Hammer (פטיש) primary live capture. Raw public auction data only; bidder names/ids stripped.
+name: capture
+on:
+  workflow_dispatch:
+    inputs:
+      auctions:
+        description: 'house:intKey,house:intKey'
+        required: true
+        type: string
+      until:
+        description: 'ISO end time, e.g. 2026-12-15T18:00:00+02:00'
+        required: true
+        type: string
+      hop:
+        description: 'self re-dispatch counter (internal)'
+        required: false
+        default: '0'
+        type: string
+      limit_minutes:
+        description: 'minutes one run may capture before it re-dispatches itself (production default 340; lower only for tests)'
+        required: false
+        default: '340'
+        type: string
+concurrency:
+  group: capture
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+env:
+  REPO_MODE: PUBLIC
+  TZ: Asia/Jerusalem
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Preflight - CAPTURE_PAT must exist
+        id: pre
+        env:
+          CAPTURE_PAT: ${{ secrets.CAPTURE_PAT }}
+        run: |
+          if [ -z "$CAPTURE_PAT" ]; then
+            echo "::error title=CAPTURE_PAT missing::The Actions secret CAPTURE_PAT is not set in this repository. Add it under Settings > Secrets and variables > Actions > New repository secret (fine-grained token for this repo, Contents RW + Actions RW). No capture was started and no source request was made."
+            exit 1
+          fi
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.CAPTURE_PAT }}
+          path: code
+      - name: Checkout data branch
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.CAPTURE_PAT }}
+          ref: data
+          path: datarepo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install -r code/requirements.txt
+      - name: Capture (live_capture + checkpointed backup_poller, durable commits to "data")
+        env:
+          GH_TOKEN: ${{ secrets.CAPTURE_PAT }}
+          AUCTIONS: ${{ inputs.auctions }}
+          UNTIL: ${{ inputs.until }}
+          HOP: ${{ inputs.hop }}
+          LIMIT_MIN: ${{ inputs.limit_minutes }}
+        run: bash code/scripts/run_capture.sh
+      - name: Log minutes used (always; skipped if the preflight failed)
+        if: always() && steps.pre.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.CAPTURE_PAT }}
+        run: bash code/scripts/minutes.sh
