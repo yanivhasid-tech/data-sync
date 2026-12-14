@@ -61,7 +61,12 @@ UA = "Mozilla/5.0 (compatible; BidspiritHistoryCapture/1.0)"
 PUSHER_PROTOCOL = 7
 PUSHER_HOSTS = ["ws.pusherapp.com", "ws-mt1.pusher.com"]
 DEFAULT_KEY_FALLBACK = "59db88470a8b5db31e45"
-POLL_SECONDS = 2.5
+POLL_SECONDS = 2.5                                   # live in-auction cadence (unchanged)
+# ENDED / not-yet-RUNNING auctions are polled at the backup poller's 30-60 s cadence (default 45 s).
+IDLE_POLL_SECONDS = max(30.0, min(60.0, float(os.environ.get("HAMMER_IDLE_POLL_SECONDS", "45"))))
+LIVE_RECENT_EVENT_SECONDS = 120                      # any push event keeps the fast cadence for this long
+LIVE_STATES = {"RUNNING", "LIVE", "STARTED", "IN_PROGRESS"}
+ENDED_STATES = {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED"}
 PUSHER_PING_EVERY = 30
 STALE_AFTER = 75
 RECONNECT_DELAY = 1
@@ -296,6 +301,9 @@ class AuctionTracker:
         self.approved_peak = 0
         self.approved_last = 0
         self._last_flush_at = 0.0
+        self.running_flag: bool | None = None      # last isAuctionRunning seen from the account poll
+        self.last_event_ts = 0.0                   # last push event for this auction
+        self.next_poll_at = 0.0
         self._load_state()
 
     def state_path(self) -> Path:
@@ -740,6 +748,8 @@ class AuctionTracker:
         purchases = pub.get("purchases") or []
         leading = pub.get("leadingBids") or []
         running = pub.get("isAuctionRunning")
+        if isinstance(running, bool):
+            self.running_flag = running
         log(f"[{self.int_key}] account poll purchases={len(purchases)} leading={len(leading)} running={running} HTTP {status}")
         with self.lock:
             self.apply_purchases(purchases)
@@ -786,7 +796,21 @@ class AuctionTracker:
         self.refresh_sold()
         self.save_state()
 
+    def poll_interval(self, now: float | None = None) -> float:
+        """2.5 s only while the auction is actually running (or a push event arrived in the last 2 min);
+        ENDED and not-yet-RUNNING auctions are polled every IDLE_POLL_SECONDS (30-60 s)."""
+        now = time.time() if now is None else now
+        if self.ended or (self.state or "").upper() in ENDED_STATES:
+            return IDLE_POLL_SECONDS
+        if self.running_flag is True or now - self.last_event_ts < LIVE_RECENT_EVENT_SECONDS:
+            return POLL_SECONDS
+        if self.running_flag is False:
+            return IDLE_POLL_SECONDS
+        st = (self.state or "").upper()
+        return POLL_SECONDS if (not st or st in LIVE_STATES) else IDLE_POLL_SECONDS
+
     def handle(self, ev: dict) -> None:
+        self.last_event_ts = time.time()
         with self.lock:
             name = ev.get("name") or ""
             if name in (EVENT_NEW_BID, EVENT_LEADING):
@@ -1148,19 +1172,27 @@ class CaptureApp:
             if parsed:
                 log(f"unassigned event {parsed.get('name')} house={parsed.get('houseCode')} ch={frame.get('channel')}")
 
+    def _poll_once(self, now: float | None = None) -> int:
+        now = time.time() if now is None else now
+        n = 0
+        for tr in list(self.trackers.values()):
+            if tr.ended or now < tr.next_poll_at:
+                continue
+            try:
+                # HTTP is done without the tracker lock so a slow poll cannot
+                # stall the websocket receive path.
+                tr.refresh_sold()
+                with tr.lock:
+                    tr.save_state()
+                n += 1
+            except Exception:
+                log(traceback.format_exc())
+            tr.next_poll_at = now + tr.poll_interval(now)
+        return n
+
     def _poll_loop(self) -> None:
         while not self._stop.wait(POLL_SECONDS):
-            for tr in self.trackers.values():
-                if tr.ended:
-                    continue
-                try:
-                    # HTTP is done without the tracker lock so a slow poll cannot
-                    # stall the websocket receive path.
-                    tr.refresh_sold()
-                    with tr.lock:
-                        tr.save_state()
-                except Exception:
-                    log(traceback.format_exc())
+            self._poll_once()
 
     def run(self, key: str, connect_timeout: float = 20, subscribe_timeout: float = 20) -> dict:
         self.key = key

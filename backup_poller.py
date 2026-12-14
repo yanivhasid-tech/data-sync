@@ -39,7 +39,18 @@ EXIT_OK, EXIT_BLOCKED, EXIT_USAGE = 0, 3, 2
 
 def sanitize_bid(b: dict) -> dict:
     """Keep only public lot/price/time fields; drops userId, userIdInApp, isSelf, names, anything nested."""
-    return {k: b.get(k) for k in KEEP_BID_KEYS if k in b}
+    out = {k: b.get(k) for k in KEEP_BID_KEYS if k in b}
+    for k in ("price", "amount"):                      # 0 is never a price: keep it as missing + a flag, nothing is lost
+        v = out.get(k)
+        if v is not None and not isinstance(v, bool):
+            try:
+                is_zero = float(str(v).replace(",", "").strip()) == 0.0
+            except (TypeError, ValueError):
+                is_zero = False
+            if is_zero:
+                out[k] = None
+                out["raw_price_zero"] = True
+    return out
 
 
 def parse_until(text: str) -> datetime | None:

@@ -7,9 +7,7 @@ on:
   schedule:
     - cron: '0 6-15 * * 0-5'
   workflow_dispatch: {}
-permissions:
-  contents: write
-  actions: write
+permissions: {}          # the workflow GITHUB_TOKEN is unused: all auth is the CAPTURE_PAT secret
 env:
   REPO_MODE: PUBLIC
   TZ: Asia/Jerusalem
@@ -26,11 +24,12 @@ jobs:
             echo "::error title=CAPTURE_PAT missing::The Actions secret CAPTURE_PAT is not set in this repository. Add it under Settings > Secrets and variables > Actions > New repository secret (fine-grained token for this repo, Contents RW + Actions RW). No capture was started and no source request was made."
             exit 1
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           token: ${{ secrets.CAPTURE_PAT }}
           path: code
-      - uses: actions/checkout@v4
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           token: ${{ secrets.CAPTURE_PAT }}
           ref: data
