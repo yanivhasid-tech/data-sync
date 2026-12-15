@@ -1,0 +1,1 @@
+{"ts": "2026-12-15T13:21:45.273410+02:00", "event": "schedule", "run_id": "49528389711", "actions": [], "workflow_states": {".github/workflows/capture.yml": "active", ".github/workflows/fallback.yml": "active"}, "decision": "dispatched capture rc=0 (scheduled fallback)"}
