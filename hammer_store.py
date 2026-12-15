@@ -426,11 +426,30 @@ def iter_jsonl(path: Path, start: int = 0, end: int | None = None):
                 continue
 
 
+class TestDataRefused(RuntimeError):
+    """Raised when an ingest is asked to read branch test-data or a record flagged test_injected."""
+
+
+def is_test_data_path(path) -> bool:
+    """True for any path inside a test-data checkout/ref. Nothing on the box ever ingests test-data."""
+    parts = [x.lower() for x in Path(path).resolve().parts]
+    return any(x in ("test-data", "test_data", "gh_test_data", "testdata") for x in parts)
+
+
+def refuse_test_data(path) -> None:
+    if is_test_data_path(path):
+        raise TestDataRefused(f"refusing to ingest test-data path: {path}")
+
+
 def ingest_poll_file(conn, path: Path, int_key: int, source: str = "account_poll") -> dict:
+    refuse_test_data(path)
     stats = {"lines": 0, "outcome_changes": 0}
     last_purchased, last_state, last_ts = set(), "", None
     for _, rec in iter_jsonl(Path(path)):
         stats["lines"] += 1
+        if rec.get("test_injected") or any(isinstance(x, dict) and x.get("test_injected") for x in (rec.get("purchases") or []) + (rec.get("leading") or [])):
+            stats["test_injected_skipped"] = stats.get("test_injected_skipped", 0) + 1
+            continue                                   # synthetic test record: never ingested
         if rec.get("http") not in (200, "200", None) and not rec.get("raw") and not rec.get("purchases"):
             continue
         purchases, leading, running, state = poll_purchases(rec)

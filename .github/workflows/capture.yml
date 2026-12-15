@@ -26,6 +26,16 @@ on:
         required: false
         default: false
         type: boolean
+      simulate_early_end:
+        description: 'TEST: end after ~3 min without re-dispatch (early-end gate)'
+        required: false
+        default: false
+        type: boolean
+      inject_test_price:
+        description: 'TEST: inject one synthetic price (lot 990000001); ALL outputs go to branch test-data, never to data'
+        required: false
+        default: false
+        type: boolean
 concurrency:
   group: capture
   cancel-in-progress: false
@@ -72,9 +82,14 @@ jobs:
           HOP: ${{ inputs.hop }}
           LIMIT_MIN: ${{ inputs.limit_minutes }}
           SIMULATE_NEAR_TIMEOUT: ${{ inputs.simulate_near_timeout }}
+          SIMULATE_EARLY_END: ${{ inputs.simulate_early_end }}
+          INJECT_TEST_PRICE: ${{ inputs.inject_test_price }}
+          HAMMER_DATA_BRANCH: ${{ inputs.inject_test_price == true && 'test-data' || 'data' }}
         run: bash code/scripts/run_capture.sh
       - name: Log minutes used (always; skipped if the preflight failed)
         if: always() && steps.pre.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.CAPTURE_PAT }}
+          INJECT_TEST_PRICE: ${{ inputs.inject_test_price }}
+          HAMMER_DATA_BRANCH: ${{ inputs.inject_test_price == true && 'test-data' || 'data' }}
         run: bash code/scripts/minutes.sh

@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hammer_source as hs  # noqa: E402
 from hammer_store import classify_purchase, iter_jsonl, pos_price  # noqa: E402
 
-ENDED_STATES = {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED"}
+ENDED_STATES = {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED", "POST_AUCTION", "ARCHIVED"}
 ENDED_GRACE_SEC = int(os.environ.get("HAMMER_ENDED_GRACE_SEC", 3600))
 GAP_SEC = 120
 KEEP_BID_KEYS = ("lotIdInApp", "lotId", "price", "amount", "currency", "sold", "buyout", "underReserved",
@@ -168,10 +168,38 @@ class Poller:
         page, page_status = hs.get_json(page_url, "backup_poller")
         auction = ((page or {}).get("auction") or {}) if isinstance(page, dict) else {}
         state = str(auction.get("state") or "").upper()
+        if auction.get("startTimeMillis"):
+            a["start_ms"] = auction.get("startTimeMillis")
         pub = ((data or {}).get("publicInfo") or {}) if isinstance(data, dict) else {}
         purchases = [sanitize_bid(b) for b in (pub.get("purchases") or []) if isinstance(b, dict)]
         leading = [sanitize_bid(b) for b in (pub.get("leadingBids") or []) if isinstance(b, dict)]
         running = bool(pub.get("isAuctionRunning"))
+        inj = os.environ.get("HAMMER_TEST_INJECT", "")      # TEST ONLY, default off: "lot:price" appended once after a durable save
+        # Guard: inject ONLY when INJECT_TEST_PRICE=true AND HAMMER_DATA_BRANCH=test-data AND the checkout really is on test-data.
+        # Otherwise the injection is refused loudly and nothing is injected. (test-data is never ingested by the box.)
+        if inj:
+            why = []
+            if os.environ.get("INJECT_TEST_PRICE", "false") != "true":
+                why.append("INJECT_TEST_PRICE is not true")
+            if os.environ.get("HAMMER_DATA_BRANCH", "") != "test-data":
+                why.append(f"HAMMER_DATA_BRANCH={os.environ.get('HAMMER_DATA_BRANCH', '')!r} is not 'test-data'")
+            try:
+                br = subprocess.run(["git", "-C", str(self.out), "symbolic-ref", "--short", "-q", "HEAD"],
+                                    capture_output=True, text=True, timeout=10).stdout.strip()
+            except Exception:
+                br = ""
+            if br != "test-data":
+                why.append(f"checkout branch {br!r} is not 'test-data'")
+            if why:
+                if not getattr(self, "_inject_refused_logged", False):
+                    self.log("TEST injection REFUSED: " + "; ".join(why))
+                    self._inject_refused_logged = True
+                inj = ""
+        if inj and ":" in inj and not a.get("test_injected") and a["polls"] >= 2:
+            lot_s, price_s = inj.split(":", 1)
+            purchases.append({"lotIdInApp": int(lot_s), "price": float(price_s), "sold": True, "test_injected": True})
+            a["test_injected"] = True
+            self.log(f"{key}: TEST injection of lot {lot_s} price {price_s} (not a real lot)")
         rec = {"ts": ts, "int_key": key, "house": house, "http": status, "page_http": page_status,
                "page_state": state, "running": running, "purchases": purchases, "leading": leading,
                "purchases_n": len(purchases),
@@ -186,6 +214,8 @@ class Poller:
                 self.prices[str(key)][str(b["lotIdInApp"])] = list(classify_purchase(b))
         a["polls"] += 1
         a["last_state"] = state
+        a["last_running"] = running
+        a["last_poll_epoch"] = time.time()
         now = time.time()
         if running:
             if a.get("last_running_ts") and now - a["last_running_ts"] > GAP_SEC:
@@ -205,6 +235,37 @@ class Poller:
         if a["polls"] <= 2 or running or a["polls"] % 10 == 0 or status != 200:
             self.log(f"{key} poll#{a['polls']} http={status} state={state or '-'} running={running} "
                      f"purchases={len(purchases)} priced={rec['purchases_priced_n']} leading={len(leading)}")
+
+    def write_signal(self) -> None:
+        """Shared state signal for live_capture (polls/state_signal.json): last observed state/running per auction.
+        live_capture uses it instead of sending its own HTTP state check, so idle auctions are not polled twice."""
+        sig = {"saved_at": hs.iso_now(), "run_id": self.run_id, "auctions": {}}
+        for k, a in self.ck["auctions"].items():
+            sig["auctions"][k] = {"state": a.get("last_state", ""), "running": a.get("last_running"),
+                                  "polls": a.get("polls", 0), "epoch": a.get("last_poll_epoch", 0), "start_ms": a.get("start_ms")}
+        tmp = self.out / "state_signal.json.tmp"
+        tmp.write_text(json.dumps(sig, ensure_ascii=False))
+        os.replace(tmp, self.out / "state_signal.json")
+
+    def next_sleep(self) -> float:
+        """Cadence between poll batches:
+        any auction RUNNING                      -> 30-60 s (unchanged)
+        idle, within 10 min before a scheduled start or later but not yet RUNNING -> 30-35 s (denser, bounded)
+        idle far before start, or all ENDED      -> 65-75 s (<= 2 requests/min in total)"""
+        if os.environ.get("HAMMER_TEST_FAST"):
+            return self.interval
+        aucs = [self.ck["auctions"][str(k)] for _, k in self.auctions]
+        if any(a.get("last_running") for a in aucs):
+            return random.uniform(30, 60)
+        now = time.time()
+        dense = False
+        for a in aucs:
+            if a.get("ended_since") or str(a.get("last_state", "")).upper() in ENDED_STATES or a.get("seen_running"):
+                continue
+            st = a.get("start_ms")
+            if st and now >= float(st) / 1000.0 - 600.0:
+                dense = True
+        return random.uniform(30, 35) if dense else random.uniform(65, 75)
 
     def run(self) -> int:
         if hs.is_blocked():
@@ -228,11 +289,12 @@ class Poller:
                 self.save_checkpoint()
                 return EXIT_BLOCKED
             self.save_checkpoint()          # durable save after every poll batch
+            self.write_signal()
             batches += 1
             if self.max_polls and batches >= self.max_polls:
                 self.log(f"max-polls {self.max_polls} reached")
                 break
-            time.sleep(self.interval if os.environ.get("HAMMER_TEST_FAST") else random.uniform(30, 60))
+            time.sleep(self.next_sleep())
         self.save_checkpoint()
         return EXIT_OK
 

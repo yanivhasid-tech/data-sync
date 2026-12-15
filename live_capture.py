@@ -62,11 +62,21 @@ PUSHER_PROTOCOL = 7
 PUSHER_HOSTS = ["ws.pusherapp.com", "ws-mt1.pusher.com"]
 DEFAULT_KEY_FALLBACK = "59db88470a8b5db31e45"
 POLL_SECONDS = 2.5                                   # live in-auction cadence (unchanged)
-# ENDED / not-yet-RUNNING auctions are polled at the backup poller's 30-60 s cadence (default 45 s).
+# Low-rate HTTP state check while not RUNNING (live_capture), used when the backup_poller signal is missing or stale.
+IDLE_CHECK_SECONDS = 70.0            # far before the scheduled start
+PRESTART_CHECK_SECONDS = 25.0        # from 10 min before the scheduled start until RUNNING is seen
+PRESTART_WINDOW_SECONDS = 600.0
+SIGNAL_MAX_AGE_SECONDS = 100.0
+POLLER_SIGNAL_PATH = os.environ.get("HAMMER_STATE_SIGNAL") or (
+    str(Path(os.environ["HAMMER_POLL_DIR"]) / "state_signal.json") if os.environ.get("HAMMER_POLL_DIR") else "")
 IDLE_POLL_SECONDS = max(30.0, min(60.0, float(os.environ.get("HAMMER_IDLE_POLL_SECONDS", "45"))))
 LIVE_RECENT_EVENT_SECONDS = 120                      # any push event keeps the fast cadence for this long
-LIVE_STATES = {"RUNNING", "LIVE", "STARTED", "IN_PROGRESS"}
-ENDED_STATES = {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED"}
+# Auction-state strings observed on the box (legacy live files, hammer.db, data branch): PENDING, READY, PRE_AUCTION (not yet),
+# RUNNING (live), PAUSED (brief in-auction pause, seconds, followed by RUNNING), POST_AUCTION, ENDED, ARCHIVED (ended).
+# Anything else is UNKNOWN: never treated as ENDED, and it keeps the low-rate HTTP state check.
+LIVE_STATES = {"RUNNING", "PAUSED", "LIVE", "STARTED", "IN_PROGRESS"}
+NOT_YET_STATES = {"PENDING", "READY", "PRE_AUCTION", "SCHEDULED", "UPCOMING"}
+ENDED_STATES = {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED", "POST_AUCTION", "ARCHIVED"}
 PUSHER_PING_EVERY = 30
 STALE_AFTER = 75
 RECONNECT_DELAY = 1
@@ -304,6 +314,9 @@ class AuctionTracker:
         self.running_flag: bool | None = None      # last isAuctionRunning seen from the account poll
         self.last_event_ts = 0.0                   # last push event for this auction
         self.next_poll_at = 0.0
+        self.checked_once = False                  # at least one HTTP state check done by live_capture
+        self.last_signal_polls = None              # poll counter of the backup_poller seen last (signal change detection)
+        self.detected_running_at: float | None = None
         self._load_state()
 
     def state_path(self) -> Path:
@@ -702,7 +715,7 @@ class AuctionTracker:
         state = (arg.get("state") or "").upper()
         self.state = state or self.state
         log(f"[{self.int_key}] auction state -> {state} arg={arg}")
-        if state in {"ENDED", "POST_SALE", "CLOSED", "CANCELLED", "CANCELED"}:
+        if state in ENDED_STATES:            # N2: shared ended list (incl. POST_AUCTION, ARCHIVED) so a websocket end still triggers the final refresh
             self.finish_auction(reason=f"state:{state}")
 
     def apply_purchases(self, purchases: list) -> int:
@@ -750,6 +763,9 @@ class AuctionTracker:
         running = pub.get("isAuctionRunning")
         if isinstance(running, bool):
             self.running_flag = running
+        self.checked_once = True
+        if self.running_flag is True and self.detected_running_at is None:
+            self.detected_running_at = time.time()
         log(f"[{self.int_key}] account poll purchases={len(purchases)} leading={len(leading)} running={running} HTTP {status}")
         with self.lock:
             self.apply_purchases(purchases)
@@ -796,18 +812,53 @@ class AuctionTracker:
         self.refresh_sold()
         self.save_state()
 
-    def poll_interval(self, now: float | None = None) -> float:
-        """2.5 s only while the auction is actually running (or a push event arrived in the last 2 min);
-        ENDED and not-yet-RUNNING auctions are polled every IDLE_POLL_SECONDS (30-60 s)."""
-        now = time.time() if now is None else now
-        if self.ended or (self.state or "").upper() in ENDED_STATES:
-            return IDLE_POLL_SECONDS
-        if self.running_flag is True or now - self.last_event_ts < LIVE_RECENT_EVENT_SECONDS:
-            return POLL_SECONDS
-        if self.running_flag is False:
-            return IDLE_POLL_SECONDS
+    def state_class(self) -> str:
+        """'ended' | 'live' | 'not_yet' | 'unknown'. Unknown is never 'ended'."""
+        if self.ended:
+            return "ended"
         st = (self.state or "").upper()
-        return POLL_SECONDS if (not st or st in LIVE_STATES) else IDLE_POLL_SECONDS
+        if st in ENDED_STATES:
+            return "ended"
+        if self.running_flag is True or st in LIVE_STATES:
+            return "live"
+        if not st or st in NOT_YET_STATES:
+            return "not_yet" if st else "unknown"
+        return "unknown"
+
+    def seconds_to_start(self, now: float) -> float | None:
+        a = self.auction_start
+        if a is None:
+            return None
+        try:
+            if isinstance(a, (int, float)):
+                return float(a) / (1000.0 if a > 1e11 else 1.0) - now
+            if isinstance(a, str):
+                a = datetime.fromisoformat(a)
+            return a.timestamp() - now
+        except Exception:
+            return None
+
+    def idle_check_interval(self, now: float) -> float:
+        """Low-rate HTTP state check while not RUNNING: every 60-75 s, denser (20-30 s) from 10 min before the scheduled
+        start until RUNNING is seen (also when the start is late)."""
+        tts = self.seconds_to_start(now)
+        if tts is not None and tts <= PRESTART_WINDOW_SECONDS:
+            return PRESTART_CHECK_SECONDS
+        return IDLE_CHECK_SECONDS
+
+    def poll_interval(self, now: float | None = None):
+        """HTTP poll cadence of live_capture.
+        2.5 s while the auction is live (RUNNING/PAUSED, running flag true, or a push event in the last 2 min).
+        Not-yet-RUNNING / unknown: a low-rate HTTP state check (idle_check_interval), so the RUNNING transition is detected
+        from HTTP alone within one check interval even if no websocket event ever arrives.
+        ENDED: None (no polling; backup_poller keeps the 60 min tail)."""
+        now = time.time() if now is None else now
+        cls = self.state_class()
+        if cls == "ended":
+            return None
+        if cls == "live" or now - self.last_event_ts < LIVE_RECENT_EVENT_SECONDS:
+            return POLL_SECONDS
+        return self.idle_check_interval(now)
 
     def handle(self, ev: dict) -> None:
         self.last_event_ts = time.time()
@@ -1172,11 +1223,51 @@ class CaptureApp:
             if parsed:
                 log(f"unassigned event {parsed.get('name')} house={parsed.get('houseCode')} ch={frame.get('channel')}")
 
+    def _apply_poller_signal(self, tr, now: float) -> bool:
+        """Read the backup_poller's shared state signal (polls/state_signal.json). Returns True if a NEW observation for this
+        auction was applied (then no HTTP request is needed now). A stale/missing signal returns False -> own HTTP check."""
+        path = POLLER_SIGNAL_PATH
+        if not path:
+            return False
+        try:
+            sig = json.loads(Path(path).read_text())
+            a = (sig.get("auctions") or {}).get(str(tr.int_key))
+            if not a:
+                return False
+            age = now - float(a.get("epoch", 0))
+            if age > SIGNAL_MAX_AGE_SECONDS or age < -5:
+                return False                      # stale (or from the future): do our own HTTP check
+            if a.get("polls") == tr.last_signal_polls:
+                return True                       # fresh signal, nothing new: the poller is alive, no extra HTTP request
+            tr.last_signal_polls = a.get("polls")
+            tr.checked_once = True
+            if isinstance(a.get("running"), bool):
+                tr.running_flag = a["running"]
+            st = str(a.get("state") or "").upper()
+            if st:
+                tr.state = st
+                if st in ENDED_STATES and not tr.ended:
+                    tr.finish_auction(reason=f"poller_signal:{st}")
+            if (tr.running_flag is True or st in LIVE_STATES) and tr.detected_running_at is None:
+                tr.detected_running_at = now
+            return True
+        except Exception:
+            return False
+
     def _poll_once(self, now: float | None = None) -> int:
         now = time.time() if now is None else now
         n = 0
         for tr in list(self.trackers.values()):
             if tr.ended or now < tr.next_poll_at:
+                continue
+            iv = tr.poll_interval(now)
+            if iv is None:                      # ENDED: left to backup_poller (60 min tail); nothing to poll here
+                tr.next_poll_at = now + POLL_SECONDS
+                continue
+            if iv != POLL_SECONDS and self._apply_poller_signal(tr, now):
+                # the backup_poller just made a state observation: use it instead of a second HTTP request
+                iv2 = tr.poll_interval(now)
+                tr.next_poll_at = now + (iv2 if iv2 is not None else POLL_SECONDS)
                 continue
             try:
                 # HTTP is done without the tracker lock so a slow poll cannot
@@ -1187,7 +1278,7 @@ class CaptureApp:
                 n += 1
             except Exception:
                 log(traceback.format_exc())
-            tr.next_poll_at = now + tr.poll_interval(now)
+            tr.next_poll_at = now + iv
         return n
 
     def _poll_loop(self) -> None:
