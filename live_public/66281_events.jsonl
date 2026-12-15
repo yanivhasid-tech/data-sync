@@ -647,3 +647,10 @@
 {"ts": "2026-12-15T14:36:31+0200", "event": "Auction.newCurrentLotStartPrice", "eventTime": 1797338191040, "arg": {"startPrice": 32000, "auctionId": 303, "lotId": 20940}}
 {"ts": "2026-12-15T14:36:32+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797338192117, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797338222117, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
 {"ts": "2026-12-15T14:36:32+0200", "event": "Auction.bidStatusChanged", "eventTime": 1797338192896, "arg": {"autoLotNextCloseTime": 1797338222117, "auctionId": 303, "lotId": 20940, "status": "GOING_TWICE"}}
+{"ts": "2026-12-15T14:36:59+0200", "event": "Auction.incrementPriceChanged", "eventTime": 1797338219123, "arg": {"auctionId": 303, "price": 1000}}
+{"ts": "2026-12-15T14:36:59+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797338219123, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797338249123, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T14:36:59+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797338219123, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797338249123, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T14:37:26+0200", "event": "Auction.incrementPriceChanged", "eventTime": 1797338246130, "arg": {"auctionId": 303, "price": 500}}
+{"ts": "2026-12-15T14:37:26+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797338246131, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797338276131, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T14:37:26+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797338246130, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797338276130, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T14:37:29+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797338249556, "arg": {"auctionId": 303, "dayId": 327, "approvedConnectedParticipants": 228}}
