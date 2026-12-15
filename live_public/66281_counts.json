@@ -1,11 +1,11 @@
 {
  "int_key": 66281,
  "house_code": "n-z-law",
- "state": "RUNNING",
+ "state": "PAUSED",
  "ended": false,
  "auction_unique_bidders": 25,
  "approved_peak": 226,
- "saved_at": "2026-12-15T14:29:03+0200",
+ "saved_at": "2026-12-15T14:30:02+0200",
  "lots": {
   "20904": {
    "bids_count": 0,
