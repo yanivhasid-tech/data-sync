@@ -13,25 +13,25 @@
   },
   "66281": {
    "house": "n-z-law",
-   "offset": 45690,
-   "polls": 10,
+   "offset": 50475,
+   "polls": 11,
    "seen_running": true,
    "ended_since": null,
    "last_state": "RUNNING",
-   "last_running_ts": 1797334170.2421405,
+   "last_running_ts": 1797334223.4986799,
    "done": false,
-   "last_running_iso": "2026-12-15T13:29:29+0200"
+   "last_running_iso": "2026-12-15T13:30:23+0200"
   },
   "82326": {
    "house": "shap-cars",
-   "offset": 9410,
-   "polls": 10,
+   "offset": 10591,
+   "polls": 11,
    "seen_running": true,
    "ended_since": null,
    "last_state": "RUNNING",
-   "last_running_ts": 1797334170.5290003,
+   "last_running_ts": 1797334223.7911384,
    "done": false,
-   "last_running_iso": "2026-12-15T13:29:30+0200"
+   "last_running_iso": "2026-12-15T13:30:23+0200"
   }
  },
  "gaps": [],
@@ -61,7 +61,7 @@
    "prev_saved_at": "2026-12-14T16:39:42+0200"
   }
  ],
- "saved_at": "2026-12-15T13:29:30+0200",
+ "saved_at": "2026-12-15T13:30:23+0200",
  "prices": {
   "66281": {
    "20904": [
@@ -153,6 +153,10 @@
    "17646": [
     "visible_close",
     17000.0
+   ],
+   "17651": [
+    "visible_close",
+    88500.0
    ]
   }
  }
