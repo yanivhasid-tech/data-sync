@@ -4,8 +4,8 @@
  "state": "RUNNING",
  "ended": false,
  "auction_unique_bidders": 18,
- "approved_peak": 216,
- "saved_at": "2026-12-15T14:05:33+0200",
+ "approved_peak": 217,
+ "saved_at": "2026-12-15T14:06:09+0200",
  "lots": {
   "20904": {
    "bids_count": 0,
@@ -248,6 +248,14 @@
    "updated_at": null
   },
   "20922": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": null,
+   "purchase_price": null,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20927": {
    "bids_count": 0,
    "bidders_count": 0,
    "last_amount": null,
