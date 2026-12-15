@@ -13,11 +13,11 @@
   },
   "66281": {
    "house": "n-z-law",
-   "offset": 1218546,
-   "polls": 187,
+   "offset": 1227968,
+   "polls": 188,
    "seen_running": true,
-   "ended_since": null,
-   "last_state": "RUNNING",
+   "ended_since": 1797342797.504785,
+   "last_state": "ENDED",
    "last_running_ts": 1797342758.5076725,
    "done": false,
    "last_running_iso": "2026-12-15T15:52:38+0200"
@@ -61,148 +61,148 @@
    "prev_saved_at": "2026-12-14T16:39:42+0200"
   }
  ],
- "saved_at": "2026-12-15T15:52:38+0200",
+ "saved_at": "2026-12-15T15:53:17+0200",
  "prices": {
   "66281": {
    "20904": [
-    "visible_close",
-    73000.0
+    "hidden_price",
+    null
    ],
    "20916": [
-    "visible_close",
-    350000.0
+    "hidden_price",
+    null
    ],
    "20917": [
-    "visible_close",
-    85250.0
+    "hidden_price",
+    null
    ],
    "20918": [
-    "visible_close",
-    126250.0
+    "hidden_price",
+    null
    ],
    "20923": [
-    "visible_close",
-    111500.0
+    "hidden_price",
+    null
    ],
    "20924": [
-    "visible_close",
-    114500.0
+    "hidden_price",
+    null
    ],
    "20925": [
-    "visible_close",
-    44000.0
+    "hidden_price",
+    null
    ],
    "20930": [
-    "visible_close",
-    46000.0
+    "hidden_price",
+    null
    ],
    "20932": [
-    "visible_close",
-    67000.0
+    "hidden_price",
+    null
    ],
    "20934": [
-    "visible_close",
-    26250.0
+    "hidden_price",
+    null
    ],
    "20935": [
-    "visible_close",
-    46000.0
+    "hidden_price",
+    null
    ],
    "20937": [
-    "visible_close",
-    23000.0
+    "hidden_price",
+    null
    ],
    "20938": [
-    "visible_close",
-    42000.0
+    "hidden_price",
+    null
    ],
    "20939": [
-    "visible_close",
-    32750.0
+    "hidden_price",
+    null
    ],
    "20941": [
-    "visible_close",
-    50750.0
+    "hidden_price",
+    null
    ],
    "20944": [
-    "visible_close",
-    75000.0
+    "hidden_price",
+    null
    ],
    "20950": [
-    "visible_close",
-    22250.0
+    "hidden_price",
+    null
    ],
    "20954": [
-    "visible_close",
-    72000.0
+    "hidden_price",
+    null
    ],
    "20955": [
-    "visible_close",
-    26000.0
+    "hidden_price",
+    null
    ],
    "20957": [
-    "visible_close",
-    28250.0
+    "hidden_price",
+    null
    ],
    "20960": [
-    "visible_close",
-    22500.0
+    "hidden_price",
+    null
    ],
    "20915": [
-    "visible_close",
-    474000.0
+    "hidden_price",
+    null
    ],
    "20931": [
-    "visible_close",
-    44000.0
+    "hidden_price",
+    null
    ],
    "20922": [
-    "visible_close",
-    129000.0
+    "hidden_price",
+    null
    ],
    "20927": [
-    "visible_close",
-    48000.0
+    "hidden_price",
+    null
    ],
    "20928": [
-    "visible_close",
-    23500.0
+    "hidden_price",
+    null
    ],
    "20936": [
-    "visible_close",
-    30250.0
+    "hidden_price",
+    null
    ],
    "20929": [
-    "visible_close",
-    35500.0
+    "hidden_price",
+    null
    ],
    "20946": [
-    "visible_close",
-    34000.0
+    "hidden_price",
+    null
    ],
    "20948": [
-    "visible_close",
-    38000.0
+    "hidden_price",
+    null
    ],
    "20943": [
-    "visible_close",
-    20500.0
+    "hidden_price",
+    null
    ],
    "20949": [
-    "visible_close",
-    21500.0
+    "hidden_price",
+    null
    ],
    "20921": [
-    "visible_close",
-    170000.0
+    "hidden_price",
+    null
    ],
    "20951": [
-    "visible_close",
-    28750.0
+    "hidden_price",
+    null
    ],
    "20933": [
-    "visible_close",
-    70000.0
+    "hidden_price",
+    null
    ]
   },
   "82326": {
