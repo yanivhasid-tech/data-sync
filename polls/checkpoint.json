@@ -13,8 +13,8 @@
   },
   "66281": {
    "house": "n-z-law",
-   "offset": 1237390,
-   "polls": 189,
+   "offset": 1246812,
+   "polls": 190,
    "seen_running": true,
    "ended_since": 1797342797.504785,
    "last_state": "ENDED",
@@ -61,7 +61,7 @@
    "prev_saved_at": "2026-12-14T16:39:42+0200"
   }
  ],
- "saved_at": "2026-12-15T15:54:04+0200",
+ "saved_at": "2026-12-15T15:54:37+0200",
  "prices": {
   "66281": {
    "20904": [
