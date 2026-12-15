@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-15T07:34:12+0200",
+  "date": "2026-12-15",
+  "auctions": [
+    {
+      "int_key": 85041,
+      "house": "evyatarlaw",
+      "title": "מכירה מנאמן בהליך חדלות פרעון",
+      "start_iso": "2026-12-15T10:00:00+02:00",
+      "start_utc": "2026-12-15T08:00:00Z",
+      "n_vehicle_lots": 1,
+      "n_truck_lots": 0,
+      "live_eligible": false,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 66281,
+      "house": "n-z-law",
+      "title": "מכירת רכבים מכונס נכסים",
+      "start_iso": "2026-12-15T10:00:00+02:00",
+      "start_utc": "2026-12-15T08:00:00Z",
+      "n_vehicle_lots": 48,
+      "n_truck_lots": 5,
+      "live_eligible": true,
+      "local_fallback_eligible": true
+    },
+    {
+      "int_key": 82326,
+      "house": "shap-cars",
+      "title": "מכירת רכבים בכינוס נכסים",
+      "start_iso": "2026-12-15T12:00:00+02:00",
+      "start_utc": "2026-12-15T10:00:00Z",
+      "n_vehicle_lots": 6,
+      "n_truck_lots": 1,
+      "live_eligible": true,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 84877,
+      "house": "harelaw",
+      "title": "מאזדה 3 ספיריט שנת 2021 מכונס נכסים",
+      "start_iso": "2026-12-15T13:00:00+02:00",
+      "start_utc": "2026-12-15T11:00:00Z",
+      "n_vehicle_lots": 1,
+      "n_truck_lots": 0,
+      "live_eligible": false,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 84623,
+      "house": "ariehagai",
+      "title": "מכירת רכב מכונס נכסים",
+      "start_iso": "2026-12-15T15:00:00+02:00",
+      "start_utc": "2026-12-15T13:00:00Z",
+      "n_vehicle_lots": 2,
+      "n_truck_lots": 1,
+      "live_eligible": false,
+      "local_fallback_eligible": false
+    }
+  ],
+  "skipped_live": [
+    {
+      "int_key": 85041,
+      "house": "evyatarlaw",
+      "n_vehicle_lots": 1,
+      "n_truck_lots": 0,
+      "reason": "<5 vehicle lots"
+    },
+    {
+      "int_key": 84877,
+      "house": "harelaw",
+      "n_vehicle_lots": 1,
+      "n_truck_lots": 0,
+      "reason": "<5 vehicle lots"
+    },
+    {
+      "int_key": 84623,
+      "house": "ariehagai",
+      "n_vehicle_lots": 2,
+      "n_truck_lots": 1,
+      "reason": "<5 vehicle lots"
+    }
+  ],
+  "dispatch": {
+    "auctions": "n-z-law:66281,shap-cars:82326",
+    "until": "2026-12-15T16:00:00+02:00",
+    "first_start": "2026-12-15T10:00:00+02:00",
+    "dispatch_at": "2026-12-15T09:30:00+02:00"
+  }
+}
