@@ -3809,3 +3809,17 @@
 {"ts": "2026-12-15T15:16:47+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
 {"ts": "2026-12-15T15:16:48+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "backup_poller"}
 {"ts": "2026-12-15T15:16:48+0200", "url": "https://cars.bidspirit.com/services/portal/getAuctionPageData?intKey=66281&withHouseData=true&lang=he", "status": 200, "collector": "backup_poller"}
+{"ts": "2026-12-15T15:16:49+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:16:52+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:16:54+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:16:57+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:00+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:02+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:05+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:08+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:10+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:13+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:16+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:19+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "live_capture"}
+{"ts": "2026-12-15T15:17:20+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=66281&withLeadingBids=true", "status": 200, "collector": "backup_poller"}
+{"ts": "2026-12-15T15:17:21+0200", "url": "https://cars.bidspirit.com/services/portal/getAuctionPageData?intKey=66281&withHouseData=true&lang=he", "status": 200, "collector": "backup_poller"}
