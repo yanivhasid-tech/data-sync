@@ -1,11 +1,11 @@
 {
  "int_key": 82326,
  "house_code": "shap-cars",
- "state": "ENDED",
+ "state": "ARCHIVED",
  "ended": true,
  "auction_unique_bidders": 5,
  "approved_peak": 112,
- "saved_at": "2026-12-15T14:05:54+0200",
+ "saved_at": "2026-12-15T14:07:59+0200",
  "lots": {
   "17647": {
    "bids_count": 0,
