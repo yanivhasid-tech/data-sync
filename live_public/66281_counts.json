@@ -1,0 +1,155 @@
+{
+ "int_key": 66281,
+ "house_code": "n-z-law",
+ "state": "RUNNING",
+ "ended": false,
+ "auction_unique_bidders": 0,
+ "approved_peak": 0,
+ "saved_at": "2026-12-15T13:22:53+0200",
+ "lots": {
+  "20904": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 73000,
+   "purchase_price": 73000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20916": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 350000,
+   "purchase_price": 350000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20917": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 85250,
+   "purchase_price": 85250,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20918": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 126250,
+   "purchase_price": 126250,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20923": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 111500,
+   "purchase_price": 111500,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20924": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 114500,
+   "purchase_price": 114500,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20925": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 44000,
+   "purchase_price": 44000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20930": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 46000,
+   "purchase_price": 46000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20932": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 67000,
+   "purchase_price": 67000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20934": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 26250,
+   "purchase_price": 26250,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20935": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 46000,
+   "purchase_price": 46000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20937": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 23000,
+   "purchase_price": 23000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20938": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 42000,
+   "purchase_price": 42000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20939": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 32750,
+   "purchase_price": 32750,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20941": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 50750,
+   "purchase_price": 50750,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20944": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 75000,
+   "purchase_price": 75000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20950": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 22250,
+   "purchase_price": 22250,
+   "finalized": true,
+   "updated_at": null
+  },
+  "20954": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 72000,
+   "purchase_price": 72000,
+   "finalized": true,
+   "updated_at": null
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "int_key": 82326,
+ "house_code": "shap-cars",
+ "state": "RUNNING",
+ "ended": false,
+ "auction_unique_bidders": 2,
+ "approved_peak": 112,
+ "saved_at": "2026-12-15T13:22:53+0200",
+ "lots": {
+  "17647": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 32500,
+   "purchase_price": 32500,
+   "finalized": true,
+   "updated_at": null
+  },
+  "17649": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 51000,
+   "purchase_price": 51000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "17646": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": 17000,
+   "purchase_price": 17000,
+   "finalized": true,
+   "updated_at": null
+  },
+  "17651": {
+   "bids_count": 2,
+   "bidders_count": 2,
+   "last_amount": 85500,
+   "purchase_price": null,
+   "finalized": false,
+   "updated_at": "2026-12-15T13:22:52+0200"
+  }
+ }
+}
