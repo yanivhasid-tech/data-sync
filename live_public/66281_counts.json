@@ -4,8 +4,8 @@
  "state": "RUNNING",
  "ended": false,
  "auction_unique_bidders": 25,
- "approved_peak": 223,
- "saved_at": "2026-12-15T14:21:37+0200",
+ "approved_peak": 224,
+ "saved_at": "2026-12-15T14:22:09+0200",
  "lots": {
   "20904": {
    "bids_count": 0,
