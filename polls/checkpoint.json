@@ -13,19 +13,19 @@
   },
   "66281": {
    "house": "n-z-law",
-   "offset": 519122,
-   "polls": 94,
+   "offset": 525827,
+   "polls": 95,
    "seen_running": true,
    "ended_since": null,
    "last_state": "RUNNING",
-   "last_running_ts": 1797338313.397063,
+   "last_running_ts": 1797338364.733372,
    "done": false,
-   "last_running_iso": "2026-12-15T14:38:33+0200"
+   "last_running_iso": "2026-12-15T14:39:24+0200"
   },
   "82326": {
    "house": "shap-cars",
-   "offset": 115075,
-   "polls": 94,
+   "offset": 116347,
+   "polls": 95,
    "seen_running": true,
    "ended_since": 1797334918.2941825,
    "last_state": "ENDED",
@@ -61,7 +61,7 @@
    "prev_saved_at": "2026-12-14T16:39:42+0200"
   }
  ],
- "saved_at": "2026-12-15T14:38:33+0200",
+ "saved_at": "2026-12-15T14:39:25+0200",
  "prices": {
   "66281": {
    "20904": [
