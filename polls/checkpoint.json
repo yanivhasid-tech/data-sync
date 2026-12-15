@@ -1,15 +1,18 @@
 {
- "run_id": "49528418243",
+ "run_id": "49563112727",
  "auctions": {
   "82775": {
    "house": "shimonilaw",
-   "offset": 56811,
-   "polls": 33,
+   "offset": 58616,
+   "polls": 34,
    "seen_running": false,
    "ended_since": 1797256769.9756706,
    "last_state": "ENDED",
    "last_running_ts": null,
-   "done": false
+   "done": true,
+   "start_ms": 1797238800000,
+   "last_running": false,
+   "last_poll_epoch": 1797344875.810205
   },
   "66281": {
    "house": "n-z-law",
@@ -59,166 +62,38 @@
    "run_id": "49528418243",
    "prev_run_id": "49309098573",
    "prev_saved_at": "2026-12-14T16:39:42+0200"
+  },
+  {
+   "ts": "2026-12-15T16:27:55+0200",
+   "run_id": "49563112727",
+   "prev_run_id": "49528418243",
+   "prev_saved_at": "2026-12-15T16:00:34+0200"
   }
  ],
- "saved_at": "2026-12-15T16:00:34+0200",
+ "saved_at": "2026-12-15T16:27:55+0200",
  "prices": {
-  "66281": {
-   "20904": [
+  "82775": {
+   "113169": [
     "hidden_price",
     null
    ],
-   "20916": [
+   "113170": [
     "hidden_price",
     null
    ],
-   "20917": [
+   "113171": [
     "hidden_price",
     null
    ],
-   "20918": [
+   "113172": [
     "hidden_price",
     null
    ],
-   "20923": [
+   "113173": [
     "hidden_price",
     null
    ],
-   "20924": [
-    "hidden_price",
-    null
-   ],
-   "20925": [
-    "hidden_price",
-    null
-   ],
-   "20930": [
-    "hidden_price",
-    null
-   ],
-   "20932": [
-    "hidden_price",
-    null
-   ],
-   "20934": [
-    "hidden_price",
-    null
-   ],
-   "20935": [
-    "hidden_price",
-    null
-   ],
-   "20937": [
-    "hidden_price",
-    null
-   ],
-   "20938": [
-    "hidden_price",
-    null
-   ],
-   "20939": [
-    "hidden_price",
-    null
-   ],
-   "20941": [
-    "hidden_price",
-    null
-   ],
-   "20944": [
-    "hidden_price",
-    null
-   ],
-   "20950": [
-    "hidden_price",
-    null
-   ],
-   "20954": [
-    "hidden_price",
-    null
-   ],
-   "20955": [
-    "hidden_price",
-    null
-   ],
-   "20957": [
-    "hidden_price",
-    null
-   ],
-   "20960": [
-    "hidden_price",
-    null
-   ],
-   "20915": [
-    "hidden_price",
-    null
-   ],
-   "20931": [
-    "hidden_price",
-    null
-   ],
-   "20922": [
-    "hidden_price",
-    null
-   ],
-   "20927": [
-    "hidden_price",
-    null
-   ],
-   "20928": [
-    "hidden_price",
-    null
-   ],
-   "20936": [
-    "hidden_price",
-    null
-   ],
-   "20929": [
-    "hidden_price",
-    null
-   ],
-   "20946": [
-    "hidden_price",
-    null
-   ],
-   "20948": [
-    "hidden_price",
-    null
-   ],
-   "20943": [
-    "hidden_price",
-    null
-   ],
-   "20949": [
-    "hidden_price",
-    null
-   ],
-   "20921": [
-    "hidden_price",
-    null
-   ],
-   "20951": [
-    "hidden_price",
-    null
-   ],
-   "20933": [
-    "hidden_price",
-    null
-   ]
-  },
-  "82326": {
-   "17647": [
-    "hidden_price",
-    null
-   ],
-   "17649": [
-    "hidden_price",
-    null
-   ],
-   "17646": [
-    "hidden_price",
-    null
-   ],
-   "17651": [
+   "113174": [
     "hidden_price",
     null
    ]
