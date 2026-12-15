@@ -1,5 +1,5 @@
 {
- "run_id": "49309098573",
+ "run_id": "49528418243",
  "auctions": {
   "82775": {
    "house": "shimonilaw",
@@ -10,6 +10,28 @@
    "last_state": "ENDED",
    "last_running_ts": null,
    "done": false
+  },
+  "66281": {
+   "house": "n-z-law",
+   "offset": 4545,
+   "polls": 1,
+   "seen_running": true,
+   "ended_since": null,
+   "last_state": "RUNNING",
+   "last_running_ts": 1797333717.8817928,
+   "done": false,
+   "last_running_iso": "2026-12-15T13:21:57+0200"
+  },
+  "82326": {
+   "house": "shap-cars",
+   "offset": 941,
+   "polls": 1,
+   "seen_running": true,
+   "ended_since": null,
+   "last_state": "RUNNING",
+   "last_running_ts": 1797333718.3605275,
+   "done": false,
+   "last_running_iso": "2026-12-15T13:21:57+0200"
   }
  },
  "gaps": [],
@@ -31,34 +53,102 @@
    "run_id": "49309098573",
    "prev_run_id": "49309034292",
    "prev_saved_at": "2026-12-14T16:32:01+0200"
+  },
+  {
+   "ts": "2026-12-15T13:21:57+0200",
+   "run_id": "49528418243",
+   "prev_run_id": "49309098573",
+   "prev_saved_at": "2026-12-14T16:39:42+0200"
   }
  ],
- "saved_at": "2026-12-14T16:39:42+0200",
+ "saved_at": "2026-12-15T13:21:58+0200",
  "prices": {
-  "82775": {
-   "113169": [
-    "hidden_price",
-    null
+  "66281": {
+   "20904": [
+    "visible_close",
+    73000.0
    ],
-   "113170": [
-    "hidden_price",
-    null
+   "20916": [
+    "visible_close",
+    350000.0
    ],
-   "113171": [
-    "hidden_price",
-    null
+   "20917": [
+    "visible_close",
+    85250.0
    ],
-   "113172": [
-    "hidden_price",
-    null
+   "20918": [
+    "visible_close",
+    126250.0
    ],
-   "113173": [
-    "hidden_price",
-    null
+   "20923": [
+    "visible_close",
+    111500.0
    ],
-   "113174": [
-    "hidden_price",
-    null
+   "20924": [
+    "visible_close",
+    114500.0
+   ],
+   "20925": [
+    "visible_close",
+    44000.0
+   ],
+   "20930": [
+    "visible_close",
+    46000.0
+   ],
+   "20932": [
+    "visible_close",
+    67000.0
+   ],
+   "20934": [
+    "visible_close",
+    26250.0
+   ],
+   "20935": [
+    "visible_close",
+    46000.0
+   ],
+   "20937": [
+    "visible_close",
+    23000.0
+   ],
+   "20938": [
+    "visible_close",
+    42000.0
+   ],
+   "20939": [
+    "visible_close",
+    32750.0
+   ],
+   "20941": [
+    "visible_close",
+    50750.0
+   ],
+   "20944": [
+    "visible_close",
+    75000.0
+   ],
+   "20950": [
+    "visible_close",
+    22250.0
+   ],
+   "20954": [
+    "visible_close",
+    72000.0
+   ]
+  },
+  "82326": {
+   "17647": [
+    "visible_close",
+    32500.0
+   ],
+   "17649": [
+    "visible_close",
+    51000.0
+   ],
+   "17646": [
+    "visible_close",
+    17000.0
    ]
   }
  }
