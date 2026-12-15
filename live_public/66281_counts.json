@@ -3,9 +3,9 @@
  "house_code": "n-z-law",
  "state": "RUNNING",
  "ended": false,
- "auction_unique_bidders": 21,
+ "auction_unique_bidders": 22,
  "approved_peak": 221,
- "saved_at": "2026-12-15T14:15:22+0200",
+ "saved_at": "2026-12-15T14:16:16+0200",
  "lots": {
   "20904": {
    "bids_count": 0,
@@ -251,17 +251,17 @@
    "bids_count": 9,
    "bidders_count": 2,
    "last_amount": 129000,
-   "purchase_price": null,
-   "finalized": false,
-   "updated_at": "2026-12-15T14:15:05+0200"
+   "purchase_price": 129000,
+   "finalized": true,
+   "updated_at": "2026-12-15T14:15:39+0200"
   },
   "20927": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
+   "bids_count": 1,
+   "bidders_count": 1,
+   "last_amount": 45000,
    "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
+   "finalized": false,
+   "updated_at": "2026-12-15T14:16:12+0200"
   },
   "20928": {
    "bids_count": 0,
