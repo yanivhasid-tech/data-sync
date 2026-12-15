@@ -5,7 +5,7 @@
  "ended": false,
  "auction_unique_bidders": 0,
  "approved_peak": 0,
- "saved_at": "2026-12-15T13:22:53+0200",
+ "saved_at": "2026-12-15T13:23:53+0200",
  "lots": {
   "20904": {
    "bids_count": 0,
@@ -150,6 +150,14 @@
    "purchase_price": 72000,
    "finalized": true,
    "updated_at": null
+  },
+  "20955": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": null,
+   "purchase_price": null,
+   "finalized": false,
+   "updated_at": "2026-12-15T13:23:22+0200"
   }
  }
 }
