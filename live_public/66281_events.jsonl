@@ -1084,3 +1084,7 @@
 {"ts": "2026-12-15T15:29:01+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797341341512, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797341371512, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
 {"ts": "2026-12-15T15:29:01+0200", "event": "Auction.incrementPriceChanged", "eventTime": 1797341341511, "arg": {"auctionId": 303, "price": 500}}
 {"ts": "2026-12-15T15:29:01+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797341341513, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797341371513, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T15:29:28+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797341368522, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797341398522, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T15:29:28+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797341368522, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797341398522, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 30}}
+{"ts": "2026-12-15T15:29:28+0200", "event": "Auction.incrementPriceChanged", "eventTime": 1797341368521, "arg": {"auctionId": 303, "price": 250}}
+{"ts": "2026-12-15T15:29:58+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797341398152, "arg": {"auctionId": 303, "autoLotNextCloseTime": 1797341448151, "inSingleLotAutoControlMode": true, "dayId": 327, "singleLotStepWait": 50}}
