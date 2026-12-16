@@ -1,2 +1,3 @@
 {"ts": "2026-12-15T13:21:45.273410+02:00", "event": "schedule", "run_id": "49528389711", "actions": [], "workflow_states": {".github/workflows/capture.yml": "active", ".github/workflows/fallback.yml": "active"}, "decision": "dispatched capture rc=0 (scheduled fallback)"}
 {"ts": "2026-12-16T07:49:48.481021+02:00", "event": "schedule", "run_id": "49729608927", "actions": [], "workflow_states": {".github/workflows/capture.yml": "active", ".github/workflows/fallback.yml": "active"}, "decision": "no auction within 60 min"}
+{"ts": "2026-12-16T18:58:44.077681+02:00", "event": "schedule", "run_id": "49852980961", "actions": [], "workflow_states": {".github/workflows/capture.yml": "active", ".github/workflows/fallback.yml": "active"}, "decision": "capture already active (1)"}
