@@ -5,7 +5,7 @@
  "ended": false,
  "auction_unique_bidders": 116,
  "approved_peak": 302,
- "saved_at": "2026-12-16T11:48:14+0200",
+ "saved_at": "2026-12-16T11:49:05+0200",
  "lots": {
   "145712": {
    "bids_count": 2,
@@ -395,9 +395,17 @@
    "bids_count": 51,
    "bidders_count": 11,
    "last_amount": 57000,
+   "purchase_price": 57000,
+   "finalized": true,
+   "updated_at": "2026-12-16T11:48:31+0200"
+  },
+  "145772": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": null,
    "purchase_price": null,
    "finalized": false,
-   "updated_at": "2026-12-16T11:48:14+0200"
+   "updated_at": null
   }
  }
 }
