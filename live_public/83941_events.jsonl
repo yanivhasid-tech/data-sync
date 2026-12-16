@@ -35,3 +35,7 @@
 {"ts": "2026-12-16T15:53:42+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429222569, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 22}}
 {"ts": "2026-12-16T15:54:16+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429256570, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 22}}
 {"ts": "2026-12-16T15:54:21+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429261788, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 23}}
+{"ts": "2026-12-16T15:54:50+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429289997, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 23}}
+{"ts": "2026-12-16T15:54:57+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429297092, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 24}}
+{"ts": "2026-12-16T15:55:10+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429310632, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 24}}
+{"ts": "2026-12-16T15:55:23+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797429323588, "arg": {"auctionId": 230, "dayId": 255, "approvedConnectedParticipants": 25}}
