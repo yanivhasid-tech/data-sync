@@ -3961,3 +3961,12 @@
 {"ts": "2026-12-16T12:17:53+0200", "event": "Auction.newCurrentLotStartPrice", "eventTime": 1797416273712, "arg": {"startPrice": 80000, "auctionId": 820, "lotId": 145791}}
 {"ts": "2026-12-16T12:17:55+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416275555, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416305555, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 30}}
 {"ts": "2026-12-16T12:17:58+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416278317, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416293317, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 15}}
+{"ts": "2026-12-16T12:18:08+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416288933, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416303933, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 15}}
+{"ts": "2026-12-16T12:18:11+0200", "event": "Auction.newCurrentLotStartPrice", "eventTime": 1797416291948, "arg": {"startPrice": 79000, "auctionId": 820, "lotId": 145791}}
+{"ts": "2026-12-16T12:18:14+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416294470, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416309470, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 15}}
+{"ts": "2026-12-16T12:18:14+0200", "event": "Auction.incrementPriceChanged", "eventTime": 1797416294469, "arg": {"auctionId": 820, "price": 500}}
+{"ts": "2026-12-16T12:18:15+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416295482, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416310482, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 15}}
+{"ts": "2026-12-16T12:18:23+0200", "event": "Auction.newCurrentLotStartPrice", "eventTime": 1797416303794, "arg": {"startPrice": 78000, "auctionId": 820, "lotId": 145791}}
+{"ts": "2026-12-16T12:18:24+0200", "event": "Auction.lotCloseTimeUpdate", "eventTime": 1797416304805, "arg": {"auctionId": 820, "autoLotNextCloseTime": 1797416319805, "inSingleLotAutoControlMode": true, "dayId": 797, "singleLotStepWait": 15}}
+{"ts": "2026-12-16T12:18:39+0200", "event": "Auction.stateChanged", "eventTime": 1797416319960, "arg": {"dayId": 797, "id": 820, "state": "POST_AUCTION"}}
+{"ts": "2026-12-16T12:18:44+0200", "event": "Auction.stateChanged", "eventTime": 1797416324759, "arg": {"dayId": 797, "id": 820, "state": "ENDED"}}
