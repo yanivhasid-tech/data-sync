@@ -1,10 +1,10 @@
 {
  "int_key": 84745,
  "house_code": "patt-law",
- "state": "READY",
+ "state": "PRE_AUCTION",
  "ended": false,
  "auction_unique_bidders": 0,
  "approved_peak": 0,
- "saved_at": "2026-12-16T11:59:30+0200",
+ "saved_at": "2026-12-16T12:00:24+0200",
  "lots": {}
 }

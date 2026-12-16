@@ -1,0 +1,2 @@
+{"ts": "2026-12-16T12:00:00+0200", "event": "Auction.stateChanged", "eventTime": 1797415200492, "arg": {"dayId": 352, "id": 328, "state": "PRE_AUCTION"}}
+{"ts": "2026-12-16T12:00:00+0200", "event": "Auction.startTimeUpdate", "eventTime": 1797415200520, "arg": {"auctionId": 328, "startTime": 1797418800000}}

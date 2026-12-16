@@ -216,3 +216,4 @@
 {"ts": "2026-12-16T11:57:53+0200", "int_key": 84745, "house": "patt-law", "http": 200, "page_http": 200, "page_state": "READY", "running": false, "purchases": [], "leading": [], "purchases_n": 0, "purchases_priced_n": 0}
 {"ts": "2026-12-16T11:58:34+0200", "int_key": 84745, "house": "patt-law", "http": 200, "page_http": 200, "page_state": "READY", "running": false, "purchases": [], "leading": [], "purchases_n": 0, "purchases_priced_n": 0}
 {"ts": "2026-12-16T11:59:30+0200", "int_key": 84745, "house": "patt-law", "http": 200, "page_http": 200, "page_state": "READY", "running": false, "purchases": [], "leading": [], "purchases_n": 0, "purchases_priced_n": 0}
+{"ts": "2026-12-16T12:00:24+0200", "int_key": 84745, "house": "patt-law", "http": 200, "page_http": 200, "page_state": "RUNNING", "running": true, "purchases": [], "leading": [], "purchases_n": 0, "purchases_priced_n": 0}
