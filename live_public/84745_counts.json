@@ -2,66 +2,9 @@
  "int_key": 84745,
  "house_code": "patt-law",
  "state": "ENDED",
- "ended": true,
- "auction_unique_bidders": 1,
- "approved_peak": 29,
- "saved_at": "2026-12-16T14:27:12+0200",
- "lots": {
-  "17479": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  },
-  "17480": {
-   "bids_count": 1,
-   "bidders_count": 1,
-   "last_amount": 45000,
-   "purchase_price": 45000,
-   "finalized": true,
-   "updated_at": "2026-12-16T13:40:15+0200"
-  },
-  "17481": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  },
-  "17482": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  },
-  "17483": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  },
-  "17484": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  },
-  "17485": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
-   "purchase_price": null,
-   "finalized": true,
-   "updated_at": null
-  }
- }
+ "ended": false,
+ "auction_unique_bidders": 0,
+ "approved_peak": 0,
+ "saved_at": "2026-12-16T14:59:57+0200",
+ "lots": {}
 }
