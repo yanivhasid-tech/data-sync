@@ -1,13 +1,21 @@
 {
  "int_key": 84745,
  "house_code": "patt-law",
- "state": "PRE_AUCTION",
+ "state": "RUNNING",
  "ended": false,
  "auction_unique_bidders": 0,
  "approved_peak": 17,
- "saved_at": "2026-12-16T13:07:09+0200",
+ "saved_at": "2026-12-16T13:08:08+0200",
  "lots": {
   "17479": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": null,
+   "purchase_price": null,
+   "finalized": true,
+   "updated_at": null
+  },
+  "17480": {
    "bids_count": 0,
    "bidders_count": 0,
    "last_amount": null,
