@@ -3,9 +3,9 @@
  "house_code": "kaya",
  "state": "RUNNING",
  "ended": false,
- "auction_unique_bidders": 95,
- "approved_peak": 266,
- "saved_at": "2026-12-16T11:18:03+0200",
+ "auction_unique_bidders": 98,
+ "approved_peak": 267,
+ "saved_at": "2026-12-16T11:18:58+0200",
  "lots": {
   "145712": {
    "bids_count": 2,
@@ -320,12 +320,12 @@
    "updated_at": "2026-12-16T11:17:59+0200"
   },
   "145759": {
-   "bids_count": 0,
-   "bidders_count": 0,
-   "last_amount": null,
+   "bids_count": 29,
+   "bidders_count": 6,
+   "last_amount": 173000,
    "purchase_price": null,
    "finalized": false,
-   "updated_at": null
+   "updated_at": "2026-12-16T11:18:58+0200"
   }
  }
 }
