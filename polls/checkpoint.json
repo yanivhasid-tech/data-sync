@@ -38,36 +38,36 @@
   },
   "71399": {
    "house": "kaya",
-   "offset": 1302371,
-   "polls": 240,
+   "offset": 1313440,
+   "polls": 241,
    "seen_running": true,
    "ended_since": null,
    "last_state": "RUNNING",
-   "last_running_ts": 1797416194.4787188,
+   "last_running_ts": 1797416227.642735,
    "done": false,
    "start_ms": 1797404400000,
    "last_running": true,
-   "last_poll_epoch": 1797416194.478718,
-   "last_running_iso": "2026-12-16T12:16:34+0200"
+   "last_poll_epoch": 1797416227.6427345,
+   "last_running_iso": "2026-12-16T12:17:07+0200"
   },
   "84745": {
    "house": "patt-law",
-   "offset": 53062,
-   "polls": 240,
+   "offset": 53284,
+   "polls": 241,
    "seen_running": true,
    "ended_since": null,
    "last_state": "RUNNING",
-   "last_running_ts": 1797416194.6366756,
+   "last_running_ts": 1797416227.7377903,
    "done": false,
    "start_ms": 1797418800000,
    "last_running": true,
-   "last_poll_epoch": 1797416194.6366751,
-   "last_running_iso": "2026-12-16T12:16:34+0200"
+   "last_poll_epoch": 1797416227.7377899,
+   "last_running_iso": "2026-12-16T12:17:07+0200"
   },
   "83941": {
    "house": "gissinlaw",
-   "offset": 53280,
-   "polls": 240,
+   "offset": 53502,
+   "polls": 241,
    "seen_running": false,
    "ended_since": null,
    "last_state": "READY",
@@ -75,7 +75,7 @@
    "done": false,
    "start_ms": 1797429600000,
    "last_running": false,
-   "last_poll_epoch": 1797416194.719675
+   "last_poll_epoch": 1797416227.8268805
   }
  },
  "gaps": [],
@@ -123,7 +123,7 @@
    "prev_saved_at": "2026-12-15T16:58:12+0200"
   }
  ],
- "saved_at": "2026-12-16T12:16:34+0200",
+ "saved_at": "2026-12-16T12:17:07+0200",
  "prices": {
   "71399": {
    "145712": [
