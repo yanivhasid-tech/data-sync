@@ -14592,3 +14592,5 @@
 {"ts": "2026-12-16T14:56:35+0200", "url": "https://cars.bidspirit.com/services/portal/getAuctionPageData?intKey=83941&withHouseData=true&lang=he", "status": 200, "collector": "backup_poller"}
 {"ts": "2026-12-16T14:57:51+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=83941&withLeadingBids=true", "status": 200, "collector": "backup_poller"}
 {"ts": "2026-12-16T14:57:51+0200", "url": "https://cars.bidspirit.com/services/portal/getAuctionPageData?intKey=83941&withHouseData=true&lang=he", "status": 200, "collector": "backup_poller"}
+{"ts": "2026-12-16T14:59:05+0200", "url": "https://cars.bidspirit.com/services/account/getAccountActionsForAuction?auctionKey=83941&withLeadingBids=true", "status": 200, "collector": "backup_poller"}
+{"ts": "2026-12-16T14:59:05+0200", "url": "https://cars.bidspirit.com/services/portal/getAuctionPageData?intKey=83941&withHouseData=true&lang=he", "status": 200, "collector": "backup_poller"}
