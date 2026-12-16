@@ -66,8 +66,8 @@
   },
   "83941": {
    "house": "gissinlaw",
-   "offset": 162361,
-   "polls": 561,
+   "offset": 164422,
+   "polls": 562,
    "seen_running": true,
    "ended_since": 1797432280.5057216,
    "last_state": "ENDED",
@@ -75,7 +75,7 @@
    "done": false,
    "start_ms": 1797429600000,
    "last_running": false,
-   "last_poll_epoch": 1797432856.8693626,
+   "last_poll_epoch": 1797432930.6166766,
    "last_running_iso": "2026-12-16T16:43:44+0200"
   }
  },
@@ -130,7 +130,7 @@
    "prev_saved_at": "2026-12-16T14:48:08+0200"
   }
  ],
- "saved_at": "2026-12-16T16:54:16+0200",
+ "saved_at": "2026-12-16T16:55:30+0200",
  "prices": {
   "71399": {
    "145712": [
