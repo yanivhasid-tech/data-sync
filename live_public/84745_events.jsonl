@@ -92,3 +92,5 @@
 {"ts": "2026-12-16T13:33:39+0200", "event": "Auction.stateChanged", "eventTime": 1797420819043, "arg": {"currentLotStartPrice": 76000, "dayId": 352, "id": 328, "state": "RUNNING", "currentLotId": 17480, "durationInfo": {"refLotId": 17485, "refStartTime": 1797420677583, "totalPausedTime": 0}}}
 {"ts": "2026-12-16T13:34:37+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797420877792, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 22}}
 {"ts": "2026-12-16T13:34:46+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797420886009, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 23}}
+{"ts": "2026-12-16T13:35:27+0200", "event": "Auction.newCurrentLotStartPrice", "eventTime": 1797420927039, "arg": {"startPrice": 45000, "auctionId": 328, "lotId": 17480}}
+{"ts": "2026-12-16T13:35:49+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797420949161, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 24}}
