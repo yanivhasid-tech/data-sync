@@ -1,19 +1,27 @@
 {
  "int_key": 83941,
  "house_code": "gissinlaw",
- "state": "PRE_AUCTION",
+ "state": "RUNNING",
  "ended": false,
  "auction_unique_bidders": 4,
  "approved_peak": 57,
- "saved_at": "2026-12-16T16:18:04+0200",
+ "saved_at": "2026-12-16T16:19:03+0200",
  "lots": {
   "17213": {
    "bids_count": 6,
    "bidders_count": 4,
    "last_amount": 135000,
+   "purchase_price": 135000,
+   "finalized": true,
+   "updated_at": "2026-12-16T16:18:16+0200"
+  },
+  "17214": {
+   "bids_count": 0,
+   "bidders_count": 0,
+   "last_amount": null,
    "purchase_price": null,
    "finalized": false,
-   "updated_at": "2026-12-16T16:17:46+0200"
+   "updated_at": null
   }
  }
 }
