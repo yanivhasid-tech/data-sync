@@ -1,90 +1,101 @@
 {
-  "generated_at": "2026-12-15T07:34:12+0200",
-  "date": "2026-12-15",
+  "generated_at": "2026-12-16T07:41:20+0200",
+  "date": "2026-12-16",
   "auctions": [
     {
-      "int_key": 85041,
-      "house": "evyatarlaw",
-      "title": "מכירה מנאמן בהליך חדלות פרעון",
-      "start_iso": "2026-12-15T10:00:00+02:00",
-      "start_utc": "2026-12-15T08:00:00Z",
-      "n_vehicle_lots": 1,
-      "n_truck_lots": 0,
-      "live_eligible": false,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 66281,
-      "house": "n-z-law",
-      "title": "מכירת רכבים מכונס נכסים",
-      "start_iso": "2026-12-15T10:00:00+02:00",
-      "start_utc": "2026-12-15T08:00:00Z",
-      "n_vehicle_lots": 48,
-      "n_truck_lots": 5,
+      "int_key": 71399,
+      "house": "kaya",
+      "title": "עשרות רכבים מכונס נכסים",
+      "start_iso": "2026-12-16T09:00:00+02:00",
+      "start_utc": "2026-12-16T07:00:00Z",
+      "n_vehicle_lots": 66,
+      "n_truck_lots": 3,
       "live_eligible": true,
       "local_fallback_eligible": true
     },
     {
-      "int_key": 82326,
-      "house": "shap-cars",
-      "title": "מכירת רכבים בכינוס נכסים",
-      "start_iso": "2026-12-15T12:00:00+02:00",
-      "start_utc": "2026-12-15T10:00:00Z",
-      "n_vehicle_lots": 6,
-      "n_truck_lots": 1,
-      "live_eligible": true,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 84877,
-      "house": "harelaw",
-      "title": "מאזדה 3 ספיריט שנת 2021 מכונס נכסים",
-      "start_iso": "2026-12-15T13:00:00+02:00",
-      "start_utc": "2026-12-15T11:00:00Z",
+      "int_key": 84738,
+      "house": "kaya2",
+      "title": "זכות ציבורית להפעלת מונית לכלל הציבור שמספרה 26306",
+      "start_iso": "2026-12-16T11:30:00+02:00",
+      "start_utc": "2026-12-16T09:30:00Z",
       "n_vehicle_lots": 1,
       "n_truck_lots": 0,
       "live_eligible": false,
       "local_fallback_eligible": false
     },
     {
-      "int_key": 84623,
-      "house": "ariehagai",
-      "title": "מכירת רכב מכונס נכסים",
-      "start_iso": "2026-12-15T15:00:00+02:00",
-      "start_utc": "2026-12-15T13:00:00Z",
+      "int_key": 83948,
+      "house": "chuyoon-law",
+      "title": "משאיות ונגררים מכונסת נכסים",
+      "start_iso": "2026-12-16T11:30:00+02:00",
+      "start_utc": "2026-12-16T09:30:00Z",
+      "n_vehicle_lots": 8,
+      "n_truck_lots": 8,
+      "live_eligible": false,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 84745,
+      "house": "patt-law",
+      "title": "מכירה מכונס נכסים",
+      "start_iso": "2026-12-16T13:00:00+02:00",
+      "start_utc": "2026-12-16T11:00:00Z",
+      "n_vehicle_lots": 7,
+      "n_truck_lots": 0,
+      "live_eligible": true,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 85010,
+      "house": "yaniv",
+      "title": "רכבים מכונס נכסים",
+      "start_iso": "2026-12-16T15:00:00+02:00",
+      "start_utc": "2026-12-16T13:00:00Z",
       "n_vehicle_lots": 2,
       "n_truck_lots": 1,
       "live_eligible": false,
+      "local_fallback_eligible": false
+    },
+    {
+      "int_key": 83941,
+      "house": "gissinlaw",
+      "title": "רכבים מכונס נכסים",
+      "start_iso": "2026-12-16T16:00:00+02:00",
+      "start_utc": "2026-12-16T14:00:00Z",
+      "n_vehicle_lots": 7,
+      "n_truck_lots": 0,
+      "live_eligible": true,
       "local_fallback_eligible": false
     }
   ],
   "skipped_live": [
     {
-      "int_key": 85041,
-      "house": "evyatarlaw",
+      "int_key": 84738,
+      "house": "kaya2",
       "n_vehicle_lots": 1,
       "n_truck_lots": 0,
       "reason": "<5 vehicle lots"
     },
     {
-      "int_key": 84877,
-      "house": "harelaw",
-      "n_vehicle_lots": 1,
-      "n_truck_lots": 0,
-      "reason": "<5 vehicle lots"
+      "int_key": 83948,
+      "house": "chuyoon-law",
+      "n_vehicle_lots": 8,
+      "n_truck_lots": 8,
+      "reason": "trucks-only"
     },
     {
-      "int_key": 84623,
-      "house": "ariehagai",
+      "int_key": 85010,
+      "house": "yaniv",
       "n_vehicle_lots": 2,
       "n_truck_lots": 1,
       "reason": "<5 vehicle lots"
     }
   ],
   "dispatch": {
-    "auctions": "n-z-law:66281,shap-cars:82326",
-    "until": "2026-12-15T16:00:00+02:00",
-    "first_start": "2026-12-15T10:00:00+02:00",
-    "dispatch_at": "2026-12-15T09:30:00+02:00"
+    "auctions": "kaya:71399,patt-law:84745,gissinlaw:83941",
+    "until": "2026-12-16T20:00:00+02:00",
+    "first_start": "2026-12-16T09:00:00+02:00",
+    "dispatch_at": "2026-12-16T08:30:00+02:00"
   }
 }
