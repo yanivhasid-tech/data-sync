@@ -29,3 +29,5 @@
 {"ts": "2026-12-16T12:57:41+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797418661830, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 12}}
 {"ts": "2026-12-16T12:57:50+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797418670156, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 13}}
 {"ts": "2026-12-16T13:00:14+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797418814902, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 14}}
+{"ts": "2026-12-16T13:01:11+0200", "event": "Auction.updateApprovedConnectedParticipants", "eventTime": 1797418871307, "arg": {"auctionId": 328, "dayId": 352, "approvedConnectedParticipants": 14}}
+{"ts": "2026-12-16T13:01:11+0200", "event": "Auction.moveToLot", "eventTime": 1797418871310, "arg": {"auctionId": 328, "dayId": 352, "lotId": 17479, "newAuctionState": "RUNNING", "durationInfo": {"refLotId": 17479, "refStartTime": 1797418871308, "totalPausedTime": 0}, "biddingLocked": false, "lotStartPrice": 147000}}
