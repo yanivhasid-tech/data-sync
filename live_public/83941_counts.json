@@ -1,11 +1,11 @@
 {
  "int_key": 83941,
  "house_code": "gissinlaw",
- "state": "POST_AUCTION",
+ "state": "ENDED",
  "ended": true,
  "auction_unique_bidders": 21,
  "approved_peak": 68,
- "saved_at": "2026-12-16T16:43:43+0200",
+ "saved_at": "2026-12-16T16:44:36+0200",
  "lots": {
   "17213": {
    "bids_count": 6,
