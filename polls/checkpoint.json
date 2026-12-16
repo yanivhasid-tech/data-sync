@@ -1,5 +1,5 @@
 {
- "run_id": "49569561523",
+ "run_id": "49741198966",
  "auctions": {
   "82775": {
    "house": "shimonilaw",
@@ -35,6 +35,46 @@
    "last_running_ts": 1797334859.2273197,
    "done": true,
    "last_running_iso": "2026-12-15T13:40:58+0200"
+  },
+  "71399": {
+   "house": "kaya",
+   "offset": 218,
+   "polls": 1,
+   "seen_running": true,
+   "ended_since": null,
+   "last_state": "RUNNING",
+   "last_running_ts": 1797404997.0861716,
+   "done": false,
+   "start_ms": 1797404400000,
+   "last_running": true,
+   "last_poll_epoch": 1797404997.0861707,
+   "last_running_iso": "2026-12-16T09:09:56+0200"
+  },
+  "84745": {
+   "house": "patt-law",
+   "offset": 221,
+   "polls": 1,
+   "seen_running": false,
+   "ended_since": null,
+   "last_state": "READY",
+   "last_running_ts": null,
+   "done": false,
+   "start_ms": 1797418800000,
+   "last_running": false,
+   "last_poll_epoch": 1797404997.2678816
+  },
+  "83941": {
+   "house": "gissinlaw",
+   "offset": 222,
+   "polls": 1,
+   "seen_running": false,
+   "ended_since": null,
+   "last_state": "READY",
+   "last_running_ts": null,
+   "done": false,
+   "start_ms": 1797429600000,
+   "last_running": false,
+   "last_poll_epoch": 1797404997.494967
   }
  },
  "gaps": [],
@@ -74,35 +114,18 @@
    "run_id": "49569561523",
    "prev_run_id": "49563112727",
    "prev_saved_at": "2026-12-15T16:29:09+0200"
+  },
+  {
+   "ts": "2026-12-16T09:09:56+0200",
+   "run_id": "49741198966",
+   "prev_run_id": "49569561523",
+   "prev_saved_at": "2026-12-15T16:58:12+0200"
   }
  ],
- "saved_at": "2026-12-15T16:58:12+0200",
+ "saved_at": "2026-12-16T09:09:57+0200",
  "prices": {
-  "82775": {
-   "113169": [
-    "hidden_price",
-    null
-   ],
-   "113170": [
-    "hidden_price",
-    null
-   ],
-   "113171": [
-    "hidden_price",
-    null
-   ],
-   "113172": [
-    "hidden_price",
-    null
-   ],
-   "113173": [
-    "hidden_price",
-    null
-   ],
-   "113174": [
-    "hidden_price",
-    null
-   ]
-  }
+  "71399": {},
+  "84745": {},
+  "83941": {}
  }
 }
