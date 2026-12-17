@@ -1,101 +1,61 @@
 {
-  "generated_at": "2026-12-16T07:41:20+0200",
-  "date": "2026-12-16",
+  "generated_at": "2026-12-17T07:35:27+0200",
+  "date": "2026-12-17",
   "auctions": [
     {
-      "int_key": 71399,
-      "house": "kaya",
-      "title": "עשרות רכבים מכונס נכסים",
-      "start_iso": "2026-12-16T09:00:00+02:00",
-      "start_utc": "2026-12-16T07:00:00Z",
-      "n_vehicle_lots": 66,
-      "n_truck_lots": 3,
+      "int_key": 69279,
+      "house": "saunders",
+      "title": "",
+      "start_iso": "2026-12-17T09:00:00+02:00",
+      "start_utc": "2026-12-17T07:00:00Z",
+      "n_vehicle_lots": 77,
+      "n_truck_lots": 5,
       "live_eligible": true,
       "local_fallback_eligible": true
     },
     {
-      "int_key": 84738,
-      "house": "kaya2",
-      "title": "זכות ציבורית להפעלת מונית לכלל הציבור שמספרה 26306",
-      "start_iso": "2026-12-16T11:30:00+02:00",
-      "start_utc": "2026-12-16T09:30:00Z",
-      "n_vehicle_lots": 1,
-      "n_truck_lots": 0,
-      "live_eligible": false,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 83948,
-      "house": "chuyoon-law",
-      "title": "משאיות ונגררים מכונסת נכסים",
-      "start_iso": "2026-12-16T11:30:00+02:00",
-      "start_utc": "2026-12-16T09:30:00Z",
-      "n_vehicle_lots": 8,
-      "n_truck_lots": 8,
-      "live_eligible": false,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 84745,
-      "house": "patt-law",
-      "title": "מכירה מכונס נכסים",
-      "start_iso": "2026-12-16T13:00:00+02:00",
-      "start_utc": "2026-12-16T11:00:00Z",
-      "n_vehicle_lots": 7,
-      "n_truck_lots": 0,
-      "live_eligible": true,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 85010,
-      "house": "yaniv",
-      "title": "רכבים מכונס נכסים",
-      "start_iso": "2026-12-16T15:00:00+02:00",
-      "start_utc": "2026-12-16T13:00:00Z",
+      "int_key": 85094,
+      "house": "tzabarim",
+      "title": "2 רכבים מכונס נכסים",
+      "start_iso": "2026-12-17T11:00:00+02:00",
+      "start_utc": "2026-12-17T09:00:00Z",
       "n_vehicle_lots": 2,
-      "n_truck_lots": 1,
+      "n_truck_lots": 0,
       "live_eligible": false,
       "local_fallback_eligible": false
     },
     {
-      "int_key": 83941,
-      "house": "gissinlaw",
-      "title": "רכבים מכונס נכסים",
-      "start_iso": "2026-12-16T16:00:00+02:00",
-      "start_utc": "2026-12-16T14:00:00Z",
-      "n_vehicle_lots": 7,
+      "int_key": 82367,
+      "house": "slepoy",
+      "title": "3 רכבים בכינוס",
+      "start_iso": "2026-12-17T12:00:00+02:00",
+      "start_utc": "2026-12-17T10:00:00Z",
+      "n_vehicle_lots": 3,
       "n_truck_lots": 0,
-      "live_eligible": true,
+      "live_eligible": false,
       "local_fallback_eligible": false
     }
   ],
   "skipped_live": [
     {
-      "int_key": 84738,
-      "house": "kaya2",
-      "n_vehicle_lots": 1,
+      "int_key": 85094,
+      "house": "tzabarim",
+      "n_vehicle_lots": 2,
       "n_truck_lots": 0,
       "reason": "<5 vehicle lots"
     },
     {
-      "int_key": 83948,
-      "house": "chuyoon-law",
-      "n_vehicle_lots": 8,
-      "n_truck_lots": 8,
-      "reason": "trucks-only"
-    },
-    {
-      "int_key": 85010,
-      "house": "yaniv",
-      "n_vehicle_lots": 2,
-      "n_truck_lots": 1,
+      "int_key": 82367,
+      "house": "slepoy",
+      "n_vehicle_lots": 3,
+      "n_truck_lots": 0,
       "reason": "<5 vehicle lots"
     }
   ],
   "dispatch": {
-    "auctions": "kaya:71399,patt-law:84745,gissinlaw:83941",
-    "until": "2026-12-16T20:00:00+02:00",
-    "first_start": "2026-12-16T09:00:00+02:00",
-    "dispatch_at": "2026-12-16T08:30:00+02:00"
+    "auctions": "saunders:69279",
+    "until": "2026-12-17T13:00:00+02:00",
+    "first_start": "2026-12-17T09:00:00+02:00",
+    "dispatch_at": "2026-12-17T08:30:00+02:00"
   }
 }
