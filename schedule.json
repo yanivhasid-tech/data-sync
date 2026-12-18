@@ -1,61 +1,12 @@
 {
-  "generated_at": "2026-12-17T07:35:27+0200",
-  "date": "2026-12-17",
-  "auctions": [
-    {
-      "int_key": 69279,
-      "house": "saunders",
-      "title": "",
-      "start_iso": "2026-12-17T09:00:00+02:00",
-      "start_utc": "2026-12-17T07:00:00Z",
-      "n_vehicle_lots": 77,
-      "n_truck_lots": 5,
-      "live_eligible": true,
-      "local_fallback_eligible": true
-    },
-    {
-      "int_key": 85094,
-      "house": "tzabarim",
-      "title": "2 רכבים מכונס נכסים",
-      "start_iso": "2026-12-17T11:00:00+02:00",
-      "start_utc": "2026-12-17T09:00:00Z",
-      "n_vehicle_lots": 2,
-      "n_truck_lots": 0,
-      "live_eligible": false,
-      "local_fallback_eligible": false
-    },
-    {
-      "int_key": 82367,
-      "house": "slepoy",
-      "title": "3 רכבים בכינוס",
-      "start_iso": "2026-12-17T12:00:00+02:00",
-      "start_utc": "2026-12-17T10:00:00Z",
-      "n_vehicle_lots": 3,
-      "n_truck_lots": 0,
-      "live_eligible": false,
-      "local_fallback_eligible": false
-    }
-  ],
-  "skipped_live": [
-    {
-      "int_key": 85094,
-      "house": "tzabarim",
-      "n_vehicle_lots": 2,
-      "n_truck_lots": 0,
-      "reason": "<5 vehicle lots"
-    },
-    {
-      "int_key": 82367,
-      "house": "slepoy",
-      "n_vehicle_lots": 3,
-      "n_truck_lots": 0,
-      "reason": "<5 vehicle lots"
-    }
-  ],
+  "generated_at": "2026-12-18T07:34:43+0200",
+  "date": "2026-12-18",
+  "auctions": [],
+  "skipped_live": [],
   "dispatch": {
-    "auctions": "saunders:69279",
-    "until": "2026-12-17T13:00:00+02:00",
-    "first_start": "2026-12-17T09:00:00+02:00",
-    "dispatch_at": "2026-12-17T08:30:00+02:00"
+    "auctions": "",
+    "until": null,
+    "first_start": null,
+    "dispatch_at": null
   }
 }
